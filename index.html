@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CivicProof – Smart Civic Reporting</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header><div class="brand">Civic<span>Proof</span></div><nav>
+<button class="tab active" data-view="citizen">Report an issue</button>
+<button class="tab" data-view="admin">Authority dashboard</button></nav></header>
+<main>
+<section id="citizen" class="view">
+<div class="hero"><p class="eyebrow">EVERY VOICE MATTERS</p><h1>Make your neighbourhood better.</h1>
+<p>Report potholes, broken streetlights, garbage and water leaks using your voice, text or a photo.</p></div>
+<div class="panel">
+<h2>Report a civic problem</h2>
+<label for="language">Preferred language</label>
+<select id="language">
+<option value="en-IN">English</option><option value="or-IN">Odia</option><option value="hi-IN">Hindi</option>
+</select>
+<label for="description">Describe the problem</label>
+<textarea id="description" rows="4" placeholder="Example: A streetlight near the community park is not working."></textarea>
+<div class="actions">
+<button id="mic" class="secondary">🎙 Speak your report</button>
+<span id="voiceStatus" class="muted" aria-live="polite">Voice input depends on browser support.</span>
+</div>
+<label for="image">Add a photo (optional)</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<label for="location">Location / landmark</label><input id="location" placeholder="e.g. Near Unit 4 Market, Bhubaneswar">
+<div class="actions"><button id="gps" class="secondary">Use my location</button><span id="gpsStatus" class="muted"></span></div>
+<input type="hidden" id="latitude"><input type="hidden" id="longitude">
+<div class="preview" id="preview"></div>
+<button id="submit" class="primary">Review and submit report</button>
+<p id="result" class="result" aria-live="polite"></p>
+</div>
+<div class="panel tracking"><h2>Track a report</h2><div class="actions"><input id="trackId" placeholder="Enter complaint ID"><button id="track" class="secondary">Track</button></div><div id="trackingResult"></div></div>
+</section>
+<section id="admin" class="view hidden">
+<div class="hero"><p class="eyebrow">OPERATIONS</p><h1>Authority dashboard</h1><p>Review incoming reports and update their progress.</p></div>
+<div class="stats" id="stats"></div>
+<div class="panel"><div class="actions spread"><h2>Reported incidents</h2><button id="refresh" class="secondary">Refresh</button></div><div id="reports" class="report-list"></div></div>
+</section>
+</main>
+<footer>CivicProof prototype · Demo data only · Not connected to a municipal authority</footer>
+<script src="/static/app.js"></script>
+</body></html>
